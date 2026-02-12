@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine</title>
+
+<style>
+    body {
+        font-family: "Georgia", serif;
+        background: linear-gradient(135deg, #ff9ecb, #ff6fa8, #ffb3d9);
+        background-size: 300% 300%;
+        animation: gradientMove 10s ease infinite;
+        text-align: center;
+        padding-top: 100px;
+        overflow: hidden;
+        color: white;
+    }
+
+    @keyframes gradientMove {
+        0% {background-position: 0% 50%;}
+        50% {background-position: 100% 50%;}
+        100% {background-position: 0% 50%;}
+    }
+
+    h1 {
+        font-size: 45px;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+        margin-bottom: 40px;
+    }
+
+    button {
+        font-size: 22px;
+        padding: 14px 30px;
+        margin: 15px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        background-color: #ff2e75;
+        color: white;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        transition: 0.3s;
+        position: relative;
+    }
+
+    button:hover {
+        background-color: #e6005c;
+        transform: scale(1.08);
+    }
+
+    #noBtn {
+        position: absolute;
+    }
+
+    #message {
+        margin-top: 40px;
+        font-size: 32px;
+        color: #fff;
+        text-shadow: 2px 2px 10px rgba(0,0,0,0.4);
+        display: none;
+        animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 10px #ff99cc; }
+        to { text-shadow: 0 0 25px #ff1a75; }
+    }
+
+    #photo {
+        margin-top: 20px;
+        display: none;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: fixed;
+        bottom: -10px;
+        color: #ff1a75;
+        font-size: 25px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Falling petals */
+    .petal {
+        position: fixed;
+        top: -10px;
+        color: #ffdde6;
+        font-size: 20px;
+        animation: fallDown 7s linear infinite;
+        opacity: 0.9;
+    }
+
+    @keyframes fallDown {
+        0% { transform: translateY(0) rotate(0deg); }
+        100% { transform: translateY(120vh) rotate(720deg); }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>MUBARRA, will you be my Valentine?</h1>
+
+<button onclick="showMessage()">Yes</button>
+<button id="noBtn" onmouseover="moveButton()">No</button>
+
+<div id="message">I knew you'd say YES ❤️ You make everything so special and beautiful.Thanks for everything.LOVE YOU SO MUCH!!!!!!!!.</div>
+
+<!-- Add your picture here -->
+<img id="photo" src="YOUR-IMAGE-LINK-HERE" width="260">
+
+<script>
+function showMessage() {
+    document.getElementById("message").style.display = "block";
+    document.getElementById("photo").style.display = "block";
+}
+
+// NO button runs away
+function moveButton() {
+    const btn = document.getElementById("noBtn");
+    const x = Math.random() * (window.innerWidth - 150);
+    const y = Math.random() * (window.innerHeight - 150);
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+// Floating hearts generator
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 500);
+
+// Falling petals generator
+setInterval(() => {
+    let petal = document.createElement("div");
+    petal.classList.add("petal");
+    petal.innerHTML = "🌸";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (Math.random() * 4 + 5) + "s";
+    document.body.appendChild(petal);
+    setTimeout(() => petal.remove(), 7000);
+}, 700);
+</script>
+
+</body>
+</html>
